@@ -43,7 +43,7 @@ public class InventoryManager : MonoBehaviour
             }
         } while (wantedItem == null);
 
-        Debug.Log("Inventory after searching by ID:");
+        Debug.Log("Inventory after sorting by ID:");
         PrintInventory();
 
         wantedItem = null;
@@ -61,6 +61,10 @@ public class InventoryManager : MonoBehaviour
                 Debug.Log("Item not found with Name: " + wantedItemName + ".");
             }
         } while (wantedItem == null);
+
+        QuickSortByValue(0, inventory.Count - 1);
+        Debug.Log("Inventory after sorting by Value:");
+        PrintInventory();
     }
 
     // Creates a unique ID based on existing inventory items
@@ -147,7 +151,7 @@ public class InventoryManager : MonoBehaviour
 
 
 
-    //
+  
     private void QuickSortByValue(int first, int last)
     {
         if (first < last)
