@@ -7,6 +7,8 @@ public class InventoryManager : MonoBehaviour
 {
     List<InventoryItem> inventory = new List<InventoryItem>();
 
+    private int[] valueArray = new int[100];
+
     void Start()
     {
         inventory.Add(new InventoryItem("mp3 player", GetRandomUniqueID(), Random.Range(1, 1000)));
@@ -29,6 +31,10 @@ public class InventoryManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.P))
         {
             PrintInventory();
+        }
+        if (Input.GetKeyDown(KeyCode.V))
+        {
+            QuickSortByValue(0, inventory.Count - 1);
         }
     }
 
@@ -67,9 +73,64 @@ public class InventoryManager : MonoBehaviour
         return false;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     //
-    private void QuickSortByValue()
+    private void QuickSortByValue(int first, int last)
     {
+        if (first < last)
+        {
+            int pivot = Partition(first, last);
+
+            QuickSortByValue(first, pivot - 1);
+            QuickSortByValue(pivot + 1, last);
+
+        }
+    }
+
+
+
+
+    public int Partition(int first, int last)
+    {
+        int pivot = inventory[last].GetValue();
+        int smaller = first - 1;
+
+        for (int element = first; element < last; element++)
+        {
+            if (inventory[element].GetValue() < pivot)
+            {
+                smaller++;
+
+                InventoryItem temporary = inventory[smaller];
+                inventory[smaller] = inventory[element];
+                inventory[element] = temporary;
+
+            }
+        }
+
+        InventoryItem temporaryNext = inventory[smaller + 1];
+        inventory[smaller + 1] = inventory[last];
+        inventory[last] = temporaryNext;
+
+        return smaller + 1;
 
     }
 }
