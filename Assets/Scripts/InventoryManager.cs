@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
@@ -52,5 +53,23 @@ public class InventoryManager : MonoBehaviour
         {
             Debug.Log("Item Name: " + item.GetItemName() + " | ID: " + item.GetID() + " | Value: " + item.GetValue());
         }
+    }
+
+    //
+    private bool LinearSearchByName()
+    {
+        return false;
+    }
+
+    //
+    private bool BinarySearchByID()
+    {
+        return false;
+    }
+
+    //
+    private void QuickSortByValue()
+    {
+
     }
 }
