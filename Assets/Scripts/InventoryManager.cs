@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -23,25 +24,49 @@ public class InventoryManager : MonoBehaviour
         inventory.Add(new InventoryItem("hair tie", GetRandomUniqueID(), Random.Range(1, 1000)));
         inventory.Add(new InventoryItem("deoderant", GetRandomUniqueID(), Random.Range(1, 1000)));
         inventory.Add(new InventoryItem("mouse pad", GetRandomUniqueID(), Random.Range(1, 1000)));
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.P))
+        Debug.Log("Inventory at start:");
+        PrintInventory();
+
+        InventoryItem wantedItem = null;
+        do
         {
-            PrintInventory();
-        }
-        if (Input.GetKeyDown(KeyCode.V))
+            int wantedItemID = Random.Range(1, 100);
+            wantedItem = BinarySearchByID(wantedItemID);
+            if (wantedItem != null)
+            {
+                Debug.Log("Found item by ID! Item Name: " + wantedItem.GetItemName() + " | ID: " + wantedItem.GetID() + " | Value: " + wantedItem.GetValue());
+            }
+            else
+            {
+                Debug.Log("Item not found at ID: " + wantedItemID + ".");
+            }
+        } while (wantedItem == null);
+
+        Debug.Log("Inventory after searching by ID:");
+        PrintInventory();
+
+        wantedItem = null;
+        do
         {
-            QuickSortByValue(0, inventory.Count - 1);
-        }
+            string[] possibleItems = { "mp4 player", "trapdoor", "bookmarks", "key chain", "flower", "paper", "window", "pencil", "tape", "hair", "deoderant", "mouse" };
+            string wantedItemName = possibleItems[Random.Range(0, possibleItems.Length)];
+            wantedItem = LinearSearchByName(wantedItemName);
+            if (wantedItem != null)
+            {
+                Debug.Log("Found item by Name! Item Name: " + wantedItem.GetItemName() + " | ID: " + wantedItem.GetID() + " | Value: " + wantedItem.GetValue());
+            }
+            else
+            {
+                Debug.Log("Item not found with Name: " + wantedItemName + ".");
+            }
+        } while (wantedItem == null);
     }
 
     // Creates a unique ID based on existing inventory items
     private int GetRandomUniqueID()
     {
-        int uniqueID = Random.Range(1, 1000);
+        int uniqueID = Random.Range(1, 100);
         foreach (InventoryItem item in inventory)
         {
             if (item.GetID() == uniqueID)
@@ -61,16 +86,46 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    //
-    private bool LinearSearchByName()
+    // Searches the inventory by name using linear search. Return the item if found, null if not found.
+    private InventoryItem LinearSearchByName(string lookForItem)
     {
-        return false;
+        foreach (InventoryItem item in inventory)
+        {
+            if (item.GetItemName() == lookForItem)
+            {
+                return item;
+            }
+        }
+        return null;
     }
 
-    //
-    private bool BinarySearchByID()
+    // Sorts the invenotry by ID then searches the inventory by ID using binary search.
+    private InventoryItem BinarySearchByID(int lookForID)
     {
-        return false;
+        inventory.Sort((x, y) => x.GetID().CompareTo(y.GetID()));
+
+        int left = 0;
+        int right = inventory.Count - 1;
+
+        while (left <= right)
+        {
+            int mid = left + (right - left) / 2;
+
+            if (inventory[mid].GetID() == lookForID)
+            {
+                return inventory[mid];
+            }
+            else if (inventory[mid].GetID() < lookForID)
+            {
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid - 1;
+            }
+        }
+
+        return null;
     }
 
 
